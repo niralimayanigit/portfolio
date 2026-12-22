@@ -1,0 +1,2169 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirali Mayani | WordPress Developer</title>
+    <meta name="description" content="Portfolio of Nirali Mayani, Senior WordPress Developer with 5.5 years of experience in WordPress, PHP, custom themes, plugins, and WooCommerce.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nirali Mayani | WordPress Developer">
+    <meta property="og:description" content="Full-Stack WordPress Developer specializing in custom website design and development, custom plugins, WooCommerce solutions, PHP, React, JavaScript, API integrations, and website performance optimization.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+        /* Colors */
+            --color-bg: #FAF9F7; 
+            --color-primary: #1A1208;
+            --color-accent: #BE7145; 
+            --color-text: #7A6855;
+            --color-white: #FFFFFF;
+            --color-border: #E8E0D6;
+
+            /* Typography */
+            --font-primary: "DM Sans", sans-serif;
+            --font-weight-thin: 100;
+            --font-weight-light: 300;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            --font-display: "Fraunces", serif;
+
+            --fs-xs: 0.75rem;
+            --fs-sm: 0.875rem;
+            --fs-base: 1rem;
+            --fs-lg: 1.125rem;
+            --fs-xl: 1.25rem;
+            --fs-2xl: 1.5rem;  
+
+            /* Spacing */ 
+            --spacing-md: 1.5rem;
+            --section-spacing: 6rem;
+
+            /* Layout */
+            --container-max-width: 1280px;
+            --container-padding: 24px;
+            --radius-sm: calc(0.75rem + 8px);
+            --radius-md: calc(0.75rem + 16px);
+            --radius-lg: calc(0.75rem + 24px);
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease; 
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-primary);
+            line-height: 1.6; 
+            position: relative;
+            display: initial;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+            outline: none;
+        }
+
+        .text-accent { 
+            color: var(--color-accent); 
+        }  
+
+        .bg-primary {
+            background-color: var(--color-accent);
+        }
+
+        .rounded-full {
+            border-radius: var(--radius-full);
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite;
+        }
+
+        .w-2 {
+            width: .5rem;
+        }
+
+        .h-2 {
+            height: .5rem;
+        }
+
+        .bg-background {
+            background: var(--color-bg);
+        } 
+
+        .bg-overlay {
+            position: absolute;
+            right: -5%;
+            bottom: -10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle at center, #BE7145 0, #D35729 50%, transparent 70%);
+            filter: blur(80px);
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .bg-overlay.hero-bg-overlay {
+            width: 600px;
+            height: 600px;
+            top: -10%;
+        } 
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: var(--transition-base);
+            border: 2px solid transparent;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .7rem 1.75rem;
+            background: var(--color-primary);
+            color: var(--color-bg);
+            border-radius: var(--radius-full);
+            font-size: .875rem;
+            font-weight: var(--font-weight-semibold);
+            letter-spacing: .02em;
+            transition: all .4s cubic-bezier(.165, .84, .44, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(190, 113, 69, .35);
+        } 
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.75rem 0;
+            transition: var(--transition-base);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar.scrolled {
+            background-color: var(--color-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.15rem 0; 
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: var(--fs-xl);
+            font-weight: var(--font-weight-bold);
+            letter-spacing: -0.02em;
+            font-family: var(--font-display);
+            display: flex;
+            align-items: center;
+            gap: .625rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link { 
+            color: var(--color-text);
+            position: relative;
+            font-size: 0.8125rem;
+            font-weight: var(--font-weight-medium);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        } 
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-accent);
+            transition: var(--transition-base);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-right {
+            align-items: center;
+            display: flex;
+            gap: .75rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            padding: .4rem;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: calc(0.5rem + 4px);
+        }
+
+        .mobile-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Full Screen Mobile Menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 0;
+            background: var(--color-bg);
+        }
+
+        .mobile-menu-overlay.hidden {
+            display: none;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .mobile-menu-close {
+            width: 38px;
+            height: 38px;
+            font-size: 33px;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--color-primary);
+            cursor: pointer;
+            line-height: 1;
+            padding-bottom: 3px;
+        }
+
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 1.5rem;
+        }
+
+        .mobile-menu-link {
+            color: var(--color-text);
+            position: relative;
+            font-size: 0.9rem;
+            font-weight: var(--font-weight-semibold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .mobile-menu-link:hover {
+            color: var(--color-accent);
+        }
+
+        .mobile-hire-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+            text-decoration: none;
+        }
+
+        body.menu-open {
+            overflow: hidden; 
+        }
+
+        .section-padding {
+            padding: var(--section-spacing) 0;
+            position: relative;
+            overflow: hidden;
+        } 
+        
+        .section-kicker {
+            display: block;
+            font-size: var(--fs-xs);
+            line-height: 1rem;
+            font-weight: var(--font-weight-semibold);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: .75rem;
+        }  
+
+        .section-heading {
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-md);
+            font-family: var(--font-display);
+            line-height: 1.1;
+            letter-spacing: -.02em;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--color-primary);
+        }
+
+        .section-heading span {
+            font-style: italic;
+            font-weight: var(--font-weight-light);
+            color: var(--color-accent);
+            display: block;
+        }
+
+        .section-text {
+            font-size: var(--fs-base);
+            color: var(--color-text);
+            line-height: 1.625; 
+            margin-bottom: 1rem;
+        }
+
+        .experience-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            margin-top: 2rem;
+        }
+
+        .experience-stats .stat-number {
+            color: var(--color-primary);
+            font-family: var(--font-display);
+            font-weight: var(--font-weight-bold);
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .experience-stats .stat-label {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;
+            line-height: 1.25;
+            font-weight: var(--font-weight-medium);
+            font-size: .75rem;
+            display: block;
+        }
+
+        .experience-stats .stat-item {
+            opacity: 1;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .15s;
+            transform: none;
+            cursor: default;
+        }
+
+        .experience-stats .stat-item:hover {
+            transform:translateY(-4px);
+        }
+
+        .experience-stats .stat-item:hover .stat-label {
+            color: var(--color-accent);
+        }
+
+        .technical-expertise, .work-experience {
+            background: #f0ede8;
+        }   
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 11rem 0 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem; 
+        }
+
+        .hero-content {
+            animation: slideUp 1s ease forwards;
+        }
+
+        .hero-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: .25rem 1rem;
+            border-radius: var(--radius-full);
+            color: var(--color-accent);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            font-weight: var(--font-weight-semibold);
+            font-size: .75rem;
+            line-height: 1.3rem;
+            border: 1px  solid #e5e7eb;
+        }
+
+        .hero-title { 
+            font-weight: var(--font-weight-bold); 
+            margin-bottom: 1.5rem; 
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            line-height: .9;
+            letter-spacing: -.01em;
+            font-family: var(--font-display); 
+        }
+
+        .hero-title span.text-accent {
+            font-style: italic;
+            font-weight: var(--font-weight-light);
+            margin-top: 0.5rem;
+            display: block;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-description {
+            font-size: var(--fs-base);
+            line-height: 1.625;
+            color: var(--color-text);
+            margin: 2.5rem 0;
+            max-width: 530px;
+            padding-left: 1.25rem;
+            border-left: 2px solid var(--color-border);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem; 
+        } 
+
+        .hero-image-container {
+            position: relative;
+            animation: fadeIn 1.5s ease forwards;
+            max-width: 400px;
+        }
+
+        .hero-image-bg { 
+            position: relative; 
+        }
+
+        .hero-image-bg img {
+            width: 100%;
+            height: 100%;
+            border-radius: 2rem;
+            object-fit: cover;
+            --tw-shadow: 0 24px 64px rgba(190, 113, 69, 0.25);
+            --tw-shadow-colored: 0 24px 64px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        } 
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--color-white);
+            padding: 1.75rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            transition: var(--transition-base);
+            transition-duration: .5s;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            overflow: hidden;
+            cursor: default;        
+        }
+
+        .skill-card:hover {
+            --tw-shadow: 0 8px 24px rgba(190, 113, 69, 0.15);
+            --tw-shadow-colored: 0 8px 24px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+            transform: translateY(-6px);
+        }
+
+        .skill-card-header {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            color: var(--color-accent);
+            font-size: var(--fs-base);
+            line-height: 1.5rem;
+        }
+
+        .skill-card:hover .skill-icon {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .skill-category {
+            font-size: var(--fs-sm);
+            line-height: 1.25rem;
+            font-weight: var(--font-weight-bold);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;
+        }
+
+        .skill-card:hover .skill-category { 
+            color: var(--color-accent);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill { 
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border); 
+            font-size: 0.8125rem; 
+            letter-spacing: 0.01em;
+            font-weight: var(--font-weight-medium);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: var(--radius-full);
+            transition: 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: default;
+        } 
+
+        .skill-pill:hover {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-white);
+            box-shadow: rgba(190, 113, 69, 0.25) 0px 8px 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-intro {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-intro .section-heading {
+            margin-bottom: 0;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: .5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            line-height: 1rem;  
+            font-weight: var(--font-weight-semibold);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-base);
+            border: 1px solid var(--color-border);
+            background: var(--color-white);
+            color: var(--color-text);
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .filter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-grid {
+            display: grid; 
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .portfolio-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border); 
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(0);
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .5s;
+        }
+
+        .portfolio-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            --tw-shadow: 0 16px 48px rgba(190, 113, 69, 0.2);
+            --tw-shadow-colored: 0 16px 48px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); 
+        }
+
+        .portfolio-img {
+            aspect-ratio: 4/3;
+            background-color: #DDD6C9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-image-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: var(--color-text);
+            font-size: var(--fs-sm);
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        } 
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(26, 18, 8, .4) 0, rgba(26, 18, 8, .2) 50%, transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-base);
+        } 
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-card .btn-portfolio {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: .625rem;
+            border-radius: var(--radius-sm);
+            background: var(--color-accent);
+            border: 1px solid var(--color-accent);
+        }
+        
+        .portfolio-card .btn-portfolio svg {
+            width: 1rem;
+            height: 1rem;
+            color: var(--color-white);
+        }
+
+        .portfolio-content {
+            padding: 1.75rem 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-category {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: 0.25rem;
+        }
+
+        .portfolio-title {
+            font-size: var(--fs-base);
+            line-height: 1.5rem;
+            font-weight: var(--font-weight-bold);
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .portfolio-card:hover .portfolio-title {
+            color: var(--color-accent);
+        }
+
+        .portfolio-desc {
+            font-size: var(--fs-sm);
+            line-height: 1.5;
+            color: var(--color-text);
+            margin-bottom: 1.05rem; 
+            overflow: hidden;
+        }
+
+        .portfolio-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .375rem;
+            margin-top: auto;
+        }
+
+        .tech-pill {
+            font-size: 12px;
+            padding: 0.25em .625rem;
+            border-radius: var(--radius-full);
+            color: #FFF;
+            background: rgba(26, 18, 8, .75);
+            border: 1px solid rgba(255, 255, 255, .1);
+            backdrop-filter: blur(16px);
+            letter-spacing: .02em;
+        }
+
+        /* Experience */
+        .experience-timeline {
+            position: relative;
+            max-width: 100%;
+            margin: 2.5rem auto 3.5rem;
+            display: flex;
+            gap: 2rem;
+            flex-direction: column;
+            padding-left: 4rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: var(--color-accent);
+        }
+
+        .experience-timeline .timeline-item {
+            position: relative; 
+            background-color: var(--color-white);
+            padding: 1.75rem !important;
+            padding-left: 3rem;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .5s;
+            border: 1px solid var(--color-border);
+            transform: none;
+            border-radius: var(--radius-lg);
+        }
+
+        .experience-timeline .timeline-item:hover { 
+            transform: translateY(-4px); 
+            --tw-shadow: 0 16px 48px rgba(190, 113, 69, 0.2);
+            --tw-shadow-colored: 0 16px 48px var(--tw-shadow-color);
+        } 
+
+        .timeline-item-row {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+        
+        .timeline-title {
+            font-size: var(--fs-lg);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.5rem;   
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;       
+        }
+
+        .experience-timeline .timeline-item:hover .timeline-title {
+            color: var(--color-accent);
+        }
+
+        .timeline-company {
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-accent);
+            line-height: 1.25rem
+        } 
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -51px;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: 2px solid #f0ede8;
+            box-shadow: 0 0 0 3px var(--color-accent);
+        } 
+
+        .timeline-date,  .timeline-location {
+            font-size: var(--fs-xs); 
+            color: var(--color-text);
+            display: block;
+            letter-spacing: .05em;
+            line-height: 1rem;
+            text-align: right;
+        }
+
+        .timeline-date {
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .timeline-list {
+            margin-top: 1rem;
+        }
+
+        .timeline-list li {
+            position: relative;
+            padding-left: calc(0.625rem + 8px);
+            margin-bottom: 0.25rem;
+            font-size: var(--fs-sm);
+            color: var(--color-primary);
+            padding-top: 1px;
+        }
+
+        .timeline-list li::before {
+            content: '';
+            position: absolute;
+            background: var(--color-accent);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            top: 10px;
+            left: 0; 
+        }
+
+        .education-list {
+            position: relative;
+            max-width: 100%;
+            display: flex;
+            gap: 2rem;
+            flex-direction: column;
+            padding-left: 4rem;
+            margin-top: 2rem;
+        }
+
+        .education-list::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: var(--color-accent);
+        }
+
+        .education-item {
+            position: relative;
+            background-color: var(--color-white);
+            padding: 1.75rem !important;
+            padding-left: 3rem;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .5s;
+            border: 1px solid var(--color-border);
+            transform: none;
+            border-radius: var(--radius-lg);
+        }
+
+        .education-item:hover {
+            transform: translateY(-4px);
+            --tw-shadow: 0 16px 48px rgba(190, 113, 69, 0.2);
+            --tw-shadow-colored: 0 16px 48px var(--tw-shadow-color);
+        }
+
+        .education-item::after {
+            content: '';
+            position: absolute;
+            left: -51px;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: 2px solid #f0ede8;
+            box-shadow: 0 0 0 3px var(--color-accent);
+        }
+
+        .education-degree {
+            font-size: var(--fs-lg);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.75rem;
+            margin-bottom: 0.2rem;
+            color: var(--color-primary);
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;
+        }
+
+        .education-institution {
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-accent);
+            line-height: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .education-duration {
+            font-size: var(--fs-xs);
+            color: var(--color-text);
+            display: block;
+            letter-spacing: .05em;
+            line-height: 1rem; 
+            text-transform: uppercase;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* Contact Section */  
+        .contact-info-list {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #FFF;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            opacity: 1;
+            transform: none;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+                transition-duration: .3s;   
+        }
+
+        .contact-info-item:hover {
+            --tw-shadow: 0 8px 24px rgba(190,113,69,0.15);
+            --tw-shadow-colored: 0 8px 24px var(--tw-shadow-color);
+            transform: translateX(4px); 
+        }
+
+        .contact-info-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%; 
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .3s;
+        }
+
+        .contact-info-item:hover .contact-info-icon {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .contact-info-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .contact-info-text h4 {
+            font-size: 10px;
+            color: var(--color-text); 
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .contact-info-text p {
+            color: var(--color-primary);
+            font-size: var(--fs-sm);
+            font-weight: var(--font-weight-semibold);
+            line-height: 1.25rem;
+        }
+
+        .contact-info-item:hover p {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 2rem 0;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-logo {    
+            font-size: var(--fs-base);
+            line-height: 1.5rem; 
+        } 
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer-nav a {
+            font-weight: var(--font-weight-medium);
+            font-size: var(--fs-sm);
+            line-height: 1.25rem;
+            color: var(--color-text);
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transition-duration: .15s;
+            transform: translateY(0px);    
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-accent);
+            transform: translateY(-2px); 
+        }
+
+        .footer-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-accent);
+            transition: var(--transition-base);
+        }
+
+        .footer-nav a:hover::after {
+            width: 100%;
+        }
+
+        .footer-right {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: var(--fs-xs);
+            line-height: 1rem;
+            color: var(--color-text);
+        }
+
+        .footer-right a.scroll-to-top {
+            display: flex;
+            justify-content: center;
+            gap: .375rem;
+            transition-duration: .3s;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+            transform: translateY(0px);    
+        }
+
+        .footer-right a.scroll-to-top svg {
+            width: .875rem;
+            height: .875rem;
+        }
+
+        .footer-right a.scroll-to-top:hover {
+            color: var(--color-accent);
+            transform: translateY(-2px); 
+        }
+
+        .footer-copy { 
+            font-size: var(--fs-xs);
+            line-height: 1rem;
+            color: var(--color-text);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            :root {
+                --section-spacing: 5.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            } 
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            :root {
+                --section-spacing: 4.5rem;
+            }
+
+            .hero { 
+                padding: 9.5rem 0 0;
+            }
+
+            .hero-description { 
+                max-width: 100%; 
+            }
+
+            .hero-grid, .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            } 
+
+            .hero-location { 
+                margin-bottom: 1.25rem; 
+            }  
+
+            .portfolio-intro { 
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start; 
+            }
+
+            .portfolio-filters { 
+                justify-content: left; 
+            }
+
+            .experience-timeline {
+                gap: 1.5rem;
+            }
+
+            .contact-info-list { 
+                grid-template-columns: repeat(2, minmax(0, 1fr)); 
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 4rem;
+            }
+
+            .btn-primary { 
+                padding: .55rem 1.55rem; 
+            }
+
+            .section-heading { 
+                margin-bottom: 1rem; 
+            }
+
+            .nav-links.hidden {
+                display: none;
+            } 
+
+            .header-right .btn-primary {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero { 
+                padding: 9.5rem 0 0;
+            } 
+
+            .hero-title span.text-accent { 
+                margin-bottom: 1.85rem;
+            }
+
+            .hero-description { 
+                margin: 1.25rem 0 1.5rem; 
+            } 
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .skill-pill { 
+                font-size: 0.75rem; 
+                padding: 0.375rem 0.8rem; 
+            }
+
+            .skill-card { 
+                padding: 1.75rem 1.5rem; 
+            }  
+            
+            .experience-stats { 
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+                padding-top: 1.5rem; 
+                margin-top: 1.5rem;
+            }
+
+            .portfolio-intro { 
+                margin-bottom: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-timeline .timeline-item {
+                padding: 1.75rem 1.5rem !important;
+            }
+
+            .experience-timeline { 
+                margin: 1.75rem auto 3rem; 
+                padding-left: 2.5rem;
+                gap: 1rem;
+            }
+
+            .education-list {
+                padding-left: 2.5rem;
+                gap: 1rem;
+            }
+
+            .experience-timeline::before, .education-list::before { 
+                left: 10px; 
+            }
+
+            .timeline-item::after, .education-item::after { 
+                left: -36px;
+                top: 1rem; 
+            }
+
+            .timeline-item-row { 
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .timeline-date, .timeline-location { 
+                text-align: left;
+            } 
+
+            .contact-info-list {
+                grid-template-columns: 1fr;
+                margin-top: 1.5rem;
+                gap: 0.75rem;
+            } 
+
+            footer.footer .nav-container {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+
+            .footer-right a.scroll-to-top { 
+                position: absolute;
+                right: 15px;
+                bottom: 20px;
+            }
+        }
+    </style>
+    <script src="chrome-extension://liecbddmkiiihnedobmlmillhodjkdmb/js/recordConsoleEvents.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div><svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="nirali.dev logo"><rect width="40" height="40" rx="10" fill="#BE7145"></rect><path d="M17 10 L12 15 L12 25 L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M23 10 L28 15 L28 25 L23 30" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="20" cy="20" r="2" fill="white" opacity="0.9"></circle></svg></div>
+                    <div>nirali<span class="text-accent">.dev</span></div>
+                </div>
+                <ul class="nav-links hidden">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="header-right">
+                    <a href="#contact" class="hidden sm:flex btn-primary text-sm py-2.5 px-5" type="button">
+                        Hire Me
+                    </a>
+                    <div class="mobile-toggle">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Full-Screen Menu -->
+    <div class="mobile-menu-overlay hidden" id="mobileMenu">
+
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <div><svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="nirali.dev logo"><rect width="40" height="40" rx="10" fill="#BE7145"></rect><path d="M17 10 L12 15 L12 25 L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M23 10 L28 15 L28 25 L23 30" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="20" cy="20" r="2" fill="white" opacity="0.9"></circle></svg></div>
+                <div>nirali<span class="text-accent">.dev</span></div>
+            </div>
+
+            <button class="mobile-menu-close" id="closeMobileMenu" aria-label="Close menu">
+                &times;
+            </button>
+        </div>
+
+        <nav class="mobile-menu-links">
+            <a href="#about" class="mobile-menu-link">About</a>
+            <a href="#skills" class="mobile-menu-link">Skills</a>
+            <a href="#projects" class="mobile-menu-link">Projects</a>
+            <a href="#experience" class="mobile-menu-link">Experience</a> 
+            <a href="#contact" class="mobile-menu-link">Contact</a>
+            <a href="#contact" class="btn-primary mobile-hire-btn">
+                Hire Me
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="bg-overlay hero-bg-overlay"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="hero-location">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Available for hire
+                        </div>
+                        <h1 class="hero-title">Nirali <span class="text-accent">Mayani</span></h1>
+                        <p class="hero-description">WordPress Developer with 5.5+ years of experience building scalable, responsive, and high-performance websites, specializing in custom themes, plugins, WooCommerce, and website optimization.</p>
+                        <div class="hero-actions"> 
+                            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+                        </div> 
+                    </div>
+                    <div class="hero-image-container">
+                        <div class="hero-image-bg">
+                            <img src="./Nirali.png" alt="Nirali Mayani" style="width: 100%; height: 100%; object-fit: cover;"> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding about-section"> 
+            <div class="container">
+                <div class="section-intro reveal active">
+                    <span class="section-kicker">About Me</span>
+                    <h2 class="section-heading">Building the web, <span>one website at a time.</span></h2>
+                    <p class="section-text">I'm Nirali Mayani, a WordPress Developer with 5.5+ years of professional experience in designing and developing custom, responsive, and high-performance WordPress websites. My expertise includes custom theme and plugin development, converting Figma designs into fully functional websites, WooCommerce customization, API integrations, and website performance optimization.</p>
+                    <p class="section-text">I specialize in building WordPress websites from scratch, developing tailored solutions, and customizing existing themes and plugins to meet business requirements. With a strong focus on clean code, responsive design, SEO, security, and performance, I deliver reliable and scalable web solutions that create meaningful digital experiences.</p>
+                </div> 
+                <div class="experience-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Years of Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">60+</span>
+                        <span class="stat-label">Projects Delivered</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section-padding technical-expertise">
+            <div class="container">
+                <div class="section-intro reveal active">
+                    <span class="section-kicker">Expertise</span>
+                    <h2 class="section-heading">Technical <span>Skills.</span></h2> 
+                </div>
+
+                <div class="skills-grid">
+                    <!-- WordPress & Backend -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">⚙️</div>
+                            <h3 class="skill-category">Backend</h3>
+                        </div> 
+                        <div class="skill-list">
+                            <span class="skill-pill">WordPress Core</span>
+                            <span class="skill-pill">PHP</span>
+                            <span class="skill-pill">MySQL</span>
+                            <span class="skill-pill">Custom Themes</span>
+                            <span class="skill-pill">Custom Plugins</span> 
+                            <span class="skill-pill">Theme Customization</span>
+                            <span class="skill-pill">Plugin Customization</span>
+                            <span class="skill-pill">Hooks & Filters</span>
+                            <span class="skill-pill">REST API</span>
+                            <span class="skill-pill">AJAX</span>  
+                        </div>
+                    </div>
+
+                    <!-- Frontend Development -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">🎨</div>
+                            <h3 class="skill-category">Frontend</h3>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill">HTML5</span>
+                            <span class="skill-pill">CSS3</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">jQuery</span>
+                            <span class="skill-pill">Bootstrap</span>
+                            <span class="skill-pill">SCSS / SASS</span>
+                            <span class="skill-pill">Responsive Design</span>
+                            <span class="skill-pill">Figma to WordPress</span>
+                            <span class="skill-pill">Elementor</span>
+                            <span class="skill-pill">Gutenberg</span>
+                            <span class="skill-pill">Avada Builder</span>
+                            <span class="skill-pill">Divi Builder</span>
+                        </div>
+                    </div>
+
+                    <!-- eCommerce & Integrations -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">🛒</div>
+                            <h3 class="skill-category">WooCommerce & Integrations</h3>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill">WooCommerce Development</span>
+                            <span class="skill-pill">WooCommerce Customization</span> 
+                            <span class="skill-pill">Third-Party APIs</span>
+                            <span class="skill-pill">Payment Gateways</span>
+                            <span class="skill-pill">Stripe</span>
+                            <span class="skill-pill">PayPal</span>
+                            <span class="skill-pill">Razorpay</span> 
+                            <span class="skill-pill">Subscription Integration</span>
+                            <span class="skill-pill">Webhooks</span>
+                        </div>
+                    </div>
+
+                    <!-- Performance & DevOps -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">📊</div>
+                            <h3 class="skill-category">SEO & Performance</h3>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill">On-Page SEO</span>
+                            <span class="skill-pill">Technical SEO</span>
+                            <span class="skill-pill">Yoast SEO</span>
+                            <span class="skill-pill">Rank Math SEO</span>
+                            <span class="skill-pill">Schema Markup</span> 
+                            <span class="skill-pill">XML Sitemap</span>
+                            <span class="skill-pill">Meta Tags</span>
+                            <span class="skill-pill">Page Speed Optimization</span> 
+                        </div>
+                    </div>
+
+                    <!-- WordPress Ecosystem -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">🧩</div>
+                            <h3 class="skill-category">WP Ecosystem</h3>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill">ACF Pro</span>
+                            <span class="skill-pill">Gravity Forms</span>
+                            <span class="skill-pill">Ninja Forms</span>
+                            <span class="skill-pill">Contact Form 7</span>
+                            <span class="skill-pill">MemberPress</span>
+                            <span class="skill-pill">WPML</span>
+                            <span class="skill-pill">WordPress Multisite</span>
+                        </div>
+                    </div>
+
+                    <!-- AI & Automation -->
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <div class="skill-icon">🤖</div>
+                            <h3 class="skill-category">AI &amp; Automation</h3>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill">Claude Code</span>
+                            <span class="skill-pill">Cursor AI</span>
+                            <span class="skill-pill">Google Gemini</span>
+                            <span class="skill-pill">n8n Automation</span>
+                            <span class="skill-pill">Zapier</span>
+                            <span class="skill-pill">AI-Assisted Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>  
+
+        <!-- Portfolio Section -->
+        <section id="projects" class="section-padding">
+            <div class="container">
+                <div class="section-intro portfolio-intro reveal active">
+                    <div class="portfolio-intro-lcol">
+                        <span class="section-kicker">Portfolio</span>
+                        <h2 class="section-heading">Selected <span>Projects.</span></h2> 
+                    </div>
+                    <div class="portfolio-intro-rcol">
+                        <div class="portfolio-filters reveal active">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="design">Design</button>
+                            <button class="filter-btn" data-filter="plugins">Plugins</button>
+                            <button class="filter-btn" data-filter="themes">Themes</button>
+                            <button class="filter-btn" data-filter="ecommerce">ECommerce</button>
+                            <button class="filter-btn" data-filter="api-integrations">API &amp; Integrations</button> 
+                        </div>
+                    </div>
+                </div> 
+
+                <div id="portfolio-container" class="portfolio-grid">
+                    <div class="portfolio-card visible" data-category="api-integrations">
+                        <div class="portfolio-img">
+                            <img src="./project-images/valoris-re.jpg" alt="Valoris Real Estate">
+                            <div class="portfolio-overlay">
+                                <a href="https://valoris-re.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">API &amp; Integrations</span>
+                            <h3 class="portfolio-title">Valoris Real Estate</h3>
+                            <p class="portfolio-desc">Developed a custom property search and listing functionality with AJAX-powered search, dynamic filtering, and responsive property displays.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Ajax Search &amp; Listing</span><span class="tech-pill">Elementor</span><span class="tech-pill">PHP</span><span class="tech-pill">Custom Taxonomies & Post Meta</span><span class="tech-pill">Custom JS/JQuery</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="api-integrations">
+                        <div class="portfolio-img">
+                            <img src="./project-images/britanniawindows.jpg" alt="Britannia Windows">
+                            <div class="portfolio-overlay">
+                                <a href="https://britanniawindows.co.uk/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">API &amp; Integrations</span>
+                            <h3 class="portfolio-title">Britannia Windows</h3>
+                            <p class="portfolio-desc">Developed a custom WordPress website using ACF and implemented AJAX-powered forms with dynamic functionality.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Advanced Custom Field</span><span class="tech-pill">Ajax</span><span class="tech-pill">Custom JS/JQuery</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="ecommerce">
+                        <div class="portfolio-img">
+                            <img src="./project-images/thecloneconservatory.jpg" alt="The Clone Conservatory">
+                            <div class="portfolio-overlay">
+                                <a href="https://thecloneconservatory.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">ECommerce</span>
+                            <h3 class="portfolio-title">The Clone Conservatory</h3>
+                            <p class="portfolio-desc">Developed a custom WooCommerce website with dynamic product pages, variations, and AJAX-powered cart functionality.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">WooCommerce</span><span class="tech-pill">Zoho</span><span class="tech-pill">Custom JS/JQuery</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="ecommerce">
+                        <div class="portfolio-img">
+                            <img src="./project-images/fabtechmotorsports.jpg" alt="Fabtech® - Suspension Lift Kits & Truck Accessories">
+                            <div class="portfolio-overlay">
+                                <a href="https://fabtechmotorsports.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">ECommerce</span>
+                            <h3 class="portfolio-title">Fabtech® - Suspension Lift Kits & Truck Accessories</h3>
+                            <p class="portfolio-desc">Developed a custom WooCommerce store with product catalog management and customized cart, checkout, and shopping experiences.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">WooCommerce</span><span class="tech-pill">Slider Revolution</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="themes">
+                        <div class="portfolio-img">
+                            <img src="./project-images/jnextservices.jpg" alt="JNext">
+                            <div class="portfolio-overlay">
+                                <a href="https://jnextservices.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Themes</span>
+                            <h3 class="portfolio-title">JNext</h3>
+                            <p class="portfolio-desc">Designed and developed a custom WordPress block theme using React and Gutenberg, featuring reusable blocks, flexible layouts, custom styling, and responsive design.</p>                            
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Gutenberg</span><span class="tech-pill">React Library</span><span class="tech-pill">JavaScript</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="plugins">
+                        <div class="portfolio-img">
+                            <img src="./project-images/jnext-timeline-block.jpg" alt="JNext Timeline Block Plugin">
+                            <div class="portfolio-overlay">
+                                <a href="https://jnextservices.com/jnext-timeline-block-for-gutenberg/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Plugins</span>
+                            <h3 class="portfolio-title">JNext Timeline Block Plugin</h3>
+                            <p class="portfolio-desc">Developed interactive vertical and horizontal Gutenberg timelines with customizable layouts, post sorting, and slider options.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Gutenberg</span><span class="tech-pill">React Library</span><span class="tech-pill">JavaScript</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/Strive.jpg" alt="Strive Health Club & Gym Jersey">
+                            <div class="portfolio-overlay">
+                                <a href="https://strive.je/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">Strive Health Club & Gym Jersey</h3>
+                            <p class="portfolio-desc">Designed and developed a modern, responsive WordPress website using Elementor, featuring engaging layouts and user-friendly navigation.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Elementor Pro</span><span class="tech-pill">Contact Form 7</span><span class="tech-pill">Custom JS</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/tandmdesign.jpg" alt="T&M Design">
+                            <div class="portfolio-overlay">
+                                <a href="https://www.tandmdesign.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">T & M Design</h3>
+                            <p class="portfolio-desc">Designed and developed a professional WordPress website using Elementor, showcasing industrial engineering services with clean layouts and responsive design.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Elementor Pro</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/merlo.jpg" alt="Merlo S.p.A.">
+                            <div class="portfolio-overlay">
+                                <a href="https://www.merlo.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">Merlo S.p.A.</h3>
+                            <p class="portfolio-desc">Developed a professional WordPress website using ACF, featuring dynamic content, structured layouts, and responsive product presentations.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Advanced Custom Field</span><span class="tech-pill">Custom JS</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/northstardesign.jpg" alt="North Star Design Studio">
+                            <div class="portfolio-overlay">
+                                <a href="https://www.northstardesign.studio/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">North Star Design Studio</h3>
+                            <p class="portfolio-desc">Designed and developed a professional, responsive WordPress website using Elementor Pro, featuring clean layouts, modern styling, and user-friendly navigation</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Elementor Pro</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/madlawct.jpg" alt="MadLaw – CT Personal Injury, DUI & Criminal Defense">
+                            <div class="portfolio-overlay">
+                                <a href="https://madlawct.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">MadLaw – CT Personal Injury, DUI & Criminal Defense</h3>
+                            <p class="portfolio-desc">Designed a responsive WordPress website using Elementor Pro and optimized performance with WP Rocket.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Elementor Pro</span><span class="tech-pill">WP Rocket</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/jimmysapizza.jpg" alt="Jimmy's Apizza">
+                            <div class="portfolio-overlay">
+                                <a href="https://jimmysapizza.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">Jimmy's Apizza</h3>
+                            <p class="portfolio-desc">Designed a responsive WordPress website using Elementor Pro and optimized performance with WP Rocket.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Elementor Pro</span><span class="tech-pill">WP Rocket</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/riptonbroadband.jpg" alt="Ripton Community Broadband">
+                            <div class="portfolio-overlay">
+                                <a href="https://riptonbroadband.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">Ripton Community Broadband</h3>
+                            <p class="portfolio-desc">Customized a WordPress block theme using Bluehost Blueprint, with responsive layouts and Gutenberg Cover blocks.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Bluehost Blueprint</span><span class="tech-pill">Block Theme</span><span class="tech-pill">Gutenberg</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="portfolio-card visible" data-category="design">
+                        <div class="portfolio-img">
+                            <img src="./project-images/riseanddive.jpg" alt="Rise & Dive - Scuba Diving">
+                            <div class="portfolio-overlay">
+                                <a href="https://riseanddive.com/" class="btn btn-portfolio" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Design</span>
+                            <h3 class="portfolio-title">Rise & Dive - Scuba Diving</h3>
+                            <p class="portfolio-desc">Customized a responsive WordPress block theme using Genesis and Gutenberg, creating engaging layouts for a scuba diving website.</p>
+                            <div class="portfolio-tech">
+                                <span class="tech-pill">Genesis</span><span class="tech-pill">Block Theme</span><span class="tech-pill">Gutenberg</span><span class="tech-pill">WP Rocket</span><span class="tech-pill">Custom Post Types</span><span class="tech-pill">PHP</span>
+                            </div>
+                        </div>
+                    </div> 
+                </div> 
+            </div>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section id="experience" class="section-padding work-experience">
+            <div class="container">
+                <div class="section-intro reveal active">
+                    <span class="section-kicker">Career</span>
+                    <h2 class="section-heading">Work <span>Experience.</span></h2> 
+                </div>
+
+                <div class="experience-timeline"> 
+                    <!-- E2M Solutions -->
+                    <div class="timeline-item">
+                        <div class="timeline-item-row">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">Senior Frontend Wordpress Developer</h3>
+                                <p class="timeline-company">E2M Solutions</p> 
+                            </div>
+                            <div> 
+                                <span class="timeline-date">Nov 2024 – Aug 2026</span>
+                                <span class="timeline-location">Ahmedabad, India</span>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <ul class="timeline-list">
+                                <li>Developed, customized, and maintained responsive WordPress websites using Elementor, Gutenberg, Divi, WPBakery, Thrive Architect, and Avada Builder.</li>    
+                                <li>Converted Figma designs and design specifications into pixel-perfect, responsive websites with cross-browser compatibility.</li>
+                                <li>Developed custom WordPress functionality using PHP, hooks, filters, shortcodes, custom templates, and theme customizations.</li>
+                                <li>Customized themes, plugins, and page builders to create flexible, scalable, and user-friendly websites.</li>
+                                <li>Used AI-assisted development tools, including Claude Code and Cursor, to improve code quality and accelerate development workflows by 40%+.</li>
+                                <li>Optimized website performance, loading speed, Core Web Vitals, on-page SEO, accessibility, and security.</li>
+                                <li>Troubleshot technical issues, fixed bugs, and maintained scalable WordPress solutions while following clean coding practices.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- JNext Services - Enterprise WordPress Agency -->
+                    <div class="timeline-item">
+                        <div class="timeline-item-row">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">Senior Wordpress Developer</h3>
+                                <p class="timeline-company">JNext Services - Enterprise WordPress Agency</p> 
+                            </div>
+                            <div> 
+                                <span class="timeline-date">Dec 2022 – Nov 2024</span>
+                                <span class="timeline-location">Surat, India</span>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <ul class="timeline-list">
+                                <li>Developed custom Gutenberg themes and reusable React-based blocks using the WordPress Block Editor API.</li>
+                                <li>Built custom Gutenberg plugins, including the JNext Timeline Plugin, to extend WordPress editor functionality.</li>
+                                <li>Developed custom Elementor addons to enhance page-building features and provide flexible content management solutions.</li>
+                                <li>Created custom login and logout plugins with secure authentication and user management functionality.</li> 
+                                <li>Managed source code, version control, and team collaboration using Git and GitHub.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Diyora Infotech -->
+                    <div class="timeline-item">
+                        <div class="timeline-item-row">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">Junior Wordpress Developer</h3>
+                                <p class="timeline-company">Diyora Infotech</p> 
+                            </div>
+                            <div> 
+                                <span class="timeline-date">Oct 2020 – May 2022</span>
+                                <span class="timeline-location">Surat, India</span>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <ul class="timeline-list">
+                                <li>Developed custom WordPress themes and responsive frontend layouts using HTML, CSS, JavaScript, PHP, and ACF.</li>
+                                <li>Built dynamic WordPress websites using Advanced Custom Fields (ACF) and WooCommerce.</li>
+                                <li>Integrated the WordPress REST API with third-party services for data communication and custom functionality.</li>
+                                <li>Developed interactive forms with AJAX submissions, form validation, and dynamic user interactions.</li>
+                                <li>Customized WordPress themes, templates, and plugins to improve website functionality and user experience.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="reveal active">
+                    <h2 class="section-heading">Education</h2>
+                    <div class="education-list">
+                        <div class="education-item">
+                            <div class="education-details">
+                                <h3 class="education-degree">Master of Computer Applications (MCA)</h3>
+                                <p class="education-institution">JECRC University, Jaipur</p>
+                                <span class="education-duration">2020 – 2022</span>
+                            </div>
+                        </div>
+                        <div class="education-item">
+                            <div class="education-details">
+                                <h3 class="education-degree">Bachelor of Computer Applications (BCA)</h3>
+                                <p class="education-institution">Veer Narmad South Gujarat University (VNSGU), Surat</p>
+                                <span class="education-duration">2017 – 2020</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding bg-background">
+            <div class="bg-overlay"></div>
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="reveal active">
+                        <span class="section-kicker">Get in Touch</span>
+                        <h2 class="section-heading">Let's Build <span>Something.</span></h2>
+                        <p class="section-text">Have a project in mind? Looking for an experienced WordPress Developer for your team? I'm open to freelance projects, full-time opportunities, and technical consultations.</p>
+
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"></path></svg></div>
+                                <div class="contact-info-text">
+                                    <h4>Email</h4>
+                                    <p><a href="mailto:nirali.mayani.nm@gmail.com">nirali.mayani.nm@gmail.com</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"></path></svg></div>
+                                <div class="contact-info-text">
+                                    <h4>Phone</h4>
+                                    <p><a href="tel:+918200020110">+91 82000 20110</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"></path></svg></div>
+                                <div class="contact-info-text">
+                                    <h4>Location</h4>
+                                    <p>Surat, Gujarat, India</p>
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo footer-logo">
+                    <div><svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="nirali.dev logo"><rect width="40" height="40" rx="10" fill="#BE7145"></rect><path d="M17 10 L12 15 L12 25 L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M23 10 L28 15 L28 25 L23 30" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="20" cy="20" r="2" fill="white" opacity="0.9"></circle></svg></div>
+                    <div>nirali<span class="text-accent">.dev</span></div>
+                </div>
+                <div class="footer-nav">
+                    <a href="https://github.com/niralimayanigit/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/niralimayani/" target="_blank" rel="noopener noreferrer">LinkedIn</a> 
+                </div>
+                <div class="footer-right">
+                    <p class="footer-copy">© 2026 nirali.dev</p>
+                    <a href="#" class="scroll-to-top" aria-label="Back to top">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-3.5 h-3.5 group-hover:text-primary transition-colors"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"></path></svg>
+                        <span>Top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Portfolio Category Filter
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Update active filter button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const selectedFilter = this.dataset.filter;
+
+                    // Filter portfolio projects
+                    portfolioCards.forEach((card, index) => {
+                        const categories = (card.dataset.category || '').toLowerCase().split(/\s+/).filter(Boolean);
+                        const shouldShow = selectedFilter === 'all' || categories.includes(selectedFilter);
+
+                        if (shouldShow) {
+                            card.style.display = '';
+                            card.style.transitionDelay = `${index * 0.1}s`;
+
+                            requestAnimationFrame(() => {
+                                card.classList.add('visible');
+                            });
+                        } else {
+                            card.classList.remove('visible');
+                            card.style.display = 'none';
+                            card.style.transitionDelay = '0s';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Reveal Animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el)); 
+
+        // Active Link Highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const header = document.querySelector('.navbar');
+
+            // Open mobile menu
+            function openMenu() {
+                if (!mobileMenu) return;
+                mobileMenu.classList.remove('hidden');
+                document.body.classList.add('menu-open');
+            }
+
+            // Close mobile menu
+            function closeMenu() {
+                if (!mobileMenu) return;
+                mobileMenu.classList.add('hidden');
+                document.body.classList.remove('menu-open');
+            }
+
+            // Mobile menu toggle
+            mobileToggle?.addEventListener('click', openMenu);
+            closeMobileMenu?.addEventListener('click', closeMenu);
+
+            // Smooth scroll for desktop and mobile navigation
+            document.querySelectorAll('.nav-link, .mobile-menu-link, .mobile-hire-btn').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+
+                    // Close mobile menu
+                    closeMenu();
+
+                    // Scroll after menu closes
+                    setTimeout(() => {
+                        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+                        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Update URL hash
+                        history.replaceState(null, '', href);
+                    }, 150);
+                });
+            });
+
+            // Close menu when resizing to desktop
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) {
+                    closeMenu();
+                }
+            });
+
+            // Close menu with Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
